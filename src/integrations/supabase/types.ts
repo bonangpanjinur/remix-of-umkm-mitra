@@ -2346,6 +2346,7 @@ export type Database = {
           created_at: string
           description: string | null
           facilities: string[] | null
+          google_maps_url: string | null
           id: string
           image_url: string | null
           is_active: boolean
@@ -2361,6 +2362,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           facilities?: string[] | null
+          google_maps_url?: string | null
           id?: string
           image_url?: string | null
           is_active?: boolean
@@ -2376,6 +2378,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           facilities?: string[] | null
+          google_maps_url?: string | null
           id?: string
           image_url?: string | null
           is_active?: boolean

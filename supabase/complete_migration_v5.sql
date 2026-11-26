@@ -381,6 +381,7 @@ CREATE TABLE IF NOT EXISTS public.tourism (
   image_url text,
   location_lat numeric,
   location_lng numeric,
+  google_maps_url text,
   wa_link text,
   sosmed_link text,
   facilities text[],
