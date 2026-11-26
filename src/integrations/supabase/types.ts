@@ -857,6 +857,7 @@ export type Database = {
           ktp_url: string | null
           location_lat: number | null
           location_lng: number | null
+          google_maps_url: string | null
           name: string
           notification_sound_enabled: boolean | null
           open_time: string | null
@@ -914,6 +915,7 @@ export type Database = {
           ktp_url?: string | null
           location_lat?: number | null
           location_lng?: number | null
+          google_maps_url?: string | null
           name: string
           notification_sound_enabled?: boolean | null
           open_time?: string | null
@@ -971,6 +973,7 @@ export type Database = {
           ktp_url?: string | null
           location_lat?: number | null
           location_lng?: number | null
+          google_maps_url?: string | null
           name?: string
           notification_sound_enabled?: boolean | null
           open_time?: string | null

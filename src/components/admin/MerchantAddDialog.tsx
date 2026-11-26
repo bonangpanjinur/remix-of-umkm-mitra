@@ -28,7 +28,7 @@ import {
   fetchVillages,
   Region,
 } from '@/lib/addressApi';
-import { AdminLocationPicker } from './AdminLocationPicker';
+import { GoogleMapsLocationPicker } from '@/components/GoogleMapsLocationPicker';
 import { getAvailableMerchantUsers, type MerchantUser } from '@/lib/adminApi';
 
 interface MerchantAddDialogProps {
@@ -110,6 +110,7 @@ export function MerchantAddDialog({
     image_url: '',
     location_lat: null as number | null,
     location_lng: null as number | null,
+    google_maps_url: '',
     verifikator_code: '',
   });
 
@@ -384,6 +385,7 @@ export function MerchantAddDialog({
           image_url: formData.image_url || null,
           location_lat: formData.location_lat,
           location_lng: formData.location_lng,
+          google_maps_url: formData.google_maps_url || null,
           verifikator_code: formData.verifikator_code || null,
           trade_group: tradeGroupName || null,
         });
@@ -422,6 +424,7 @@ export function MerchantAddDialog({
         image_url: '',
         location_lat: null,
         location_lng: null,
+        google_maps_url: '',
         verifikator_code: '',
       });
       setTradeGroupName(null);
@@ -685,9 +688,13 @@ export function MerchantAddDialog({
 
             {/* Map Location Picker */}
             <div className="mt-4">
-              <AdminLocationPicker
-                value={formData.location_lat && formData.location_lng ? { lat: formData.location_lat, lng: formData.location_lng } : null}
-                onChange={(loc) => setFormData({ ...formData, location_lat: loc.lat, location_lng: loc.lng })}
+              <GoogleMapsLocationPicker
+                value={formData.location_lat !== null && formData.location_lng !== null ? { lat: formData.location_lat, lng: formData.location_lng } : null}
+                googleMapsUrl={formData.google_maps_url}
+                onGoogleMapsUrlChange={(google_maps_url) => setFormData({ ...formData, google_maps_url })}
+                onChange={(loc) => setFormData({ ...formData, location_lat: loc?.lat ?? null, location_lng: loc?.lng ?? null })}
+                title="Titik lokasi UMKM"
+                idPrefix="merchant-add"
               />
             </div>
           </div>

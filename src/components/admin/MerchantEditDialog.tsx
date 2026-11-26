@@ -22,7 +22,7 @@ import {
 import { ImageUpload } from '@/components/ui/ImageUpload';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { AdminLocationPicker } from './AdminLocationPicker';
+import { GoogleMapsLocationPicker } from '@/components/GoogleMapsLocationPicker';
 import {
   fetchProvinces,
   fetchRegencies,
@@ -57,6 +57,7 @@ interface MerchantEditDialogProps {
     cover_image_url?: string | null;
     location_lat?: number | null;
     location_lng?: number | null;
+    google_maps_url?: string | null;
     bank_name?: string | null;
     bank_account_number?: string | null;
     bank_account_name?: string | null;
@@ -168,6 +169,7 @@ export function MerchantEditDialog({
     cover_image_url: null as string | null,
     location_lat: null as number | null,
     location_lng: null as number | null,
+    google_maps_url: '',
     bank_name: '',
     bank_account_number: '',
     bank_account_name: '',
@@ -208,6 +210,7 @@ export function MerchantEditDialog({
       cover_image_url: initialData.cover_image_url || null,
       location_lat: initialData.location_lat ?? null,
       location_lng: initialData.location_lng ?? null,
+      google_maps_url: initialData.google_maps_url || '',
       bank_name: initialData.bank_name || '',
       bank_account_number: initialData.bank_account_number || '',
       bank_account_name: initialData.bank_account_name || '',
@@ -495,6 +498,7 @@ export function MerchantEditDialog({
           cover_image_url: formData.cover_image_url || null,
           location_lat: formData.location_lat,
           location_lng: formData.location_lng,
+          google_maps_url: formData.google_maps_url || null,
           bank_name: formData.bank_name || null,
           bank_account_number: formData.bank_account_number || null,
           bank_account_name: formData.bank_account_name || null,
@@ -825,9 +829,13 @@ export function MerchantEditDialog({
               />
             </div>
 
-            <AdminLocationPicker
-              value={formData.location_lat && formData.location_lng ? { lat: formData.location_lat, lng: formData.location_lng } : null}
-              onChange={(loc) => setFormData({ ...formData, location_lat: loc.lat, location_lng: loc.lng })}
+            <GoogleMapsLocationPicker
+              value={formData.location_lat !== null && formData.location_lng !== null ? { lat: formData.location_lat, lng: formData.location_lng } : null}
+              googleMapsUrl={formData.google_maps_url}
+              onGoogleMapsUrlChange={(google_maps_url) => setFormData({ ...formData, google_maps_url })}
+              onChange={(loc) => setFormData({ ...formData, location_lat: loc?.lat ?? null, location_lng: loc?.lng ?? null })}
+              title="Titik lokasi UMKM"
+              idPrefix="merchant-edit"
             />
           </div>
 

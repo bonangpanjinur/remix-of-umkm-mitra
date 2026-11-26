@@ -22,7 +22,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { ImageUpload } from '@/components/ui/ImageUpload';
 import { TourismFilters, TourismFilterOptions } from '@/components/desa/TourismFilters';
-import { TourismLocationPicker } from '@/components/desa/TourismLocationPicker';
+import { GoogleMapsLocationPicker } from '@/components/GoogleMapsLocationPicker';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
@@ -408,7 +408,7 @@ export default function DesaTourismPage() {
               </div>
             </div>
 
-            <TourismLocationPicker
+            <GoogleMapsLocationPicker
               value={selectedCoordinates}
               googleMapsUrl={form.google_maps_url}
               onChange={(location) => setForm((prev) => ({

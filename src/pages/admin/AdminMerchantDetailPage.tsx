@@ -73,6 +73,7 @@ interface MerchantDetail {
   villages: { name: string } | null;
   location_lat: number | null;
   location_lng: number | null;
+  google_maps_url: string | null;
 }
 
 interface ProductSummary {
@@ -773,6 +774,7 @@ export default function AdminMerchantDetailPage() {
           cover_image_url: merchant.cover_image_url,
           location_lat: merchant.location_lat,
           location_lng: merchant.location_lng,
+          google_maps_url: merchant.google_maps_url,
         }}
         onSuccess={fetchMerchantData}
       />
